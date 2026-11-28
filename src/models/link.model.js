@@ -1,4 +1,5 @@
 import { Schema, model } from "mongoose";
+import { nanoid } from "nanoid";
 
 const linkSchema = new Schema({
     originalUrl: {
