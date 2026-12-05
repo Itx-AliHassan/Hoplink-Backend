@@ -1,5 +1,4 @@
-import { Schema, model } from "mongoose";
-import { nanoid } from "nanoid";
+import mongoose, { Schema, model } from "mongoose";
 
 const linkSchema = new Schema({
     originalUrl: {
@@ -8,7 +7,7 @@ const linkSchema = new Schema({
     },
     shortCode: {
         type: String,
-        default: () => nanoid(7),
+        required: true,
         unique: true,
         index: true,
     },
@@ -27,6 +26,10 @@ const linkSchema = new Schema({
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: "User",
+        required: true
+    },
+    shortLink: {
+        type: String,
         required: true
     }
 }, { timestamps: true });

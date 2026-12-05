@@ -7,11 +7,17 @@ export const linkSchema = z.object({
         pattern: /^https?:\/\/.+/,
     }),
     isDynamic: z.boolean(),
-    isPrivate: z.boolean()
+    isPrivate: z.boolean(),
+    shortCode: z.string(),
+    shortLink: z.url({
+        protocols: ["http", "https"],
+        message: "Invalid short link format. Please provide a valid URL starting with http:// or https://",
+        pattern: /^https?:\/\/.+/,
+    })
 })
 
 export const userSchema = z.object({
-    clerkId: z.string().message("Clerk ID is required"),
+    clerkId: z.string(),
     firstName: z.string(),
     lastName: z.string(),
     imageUrl: z.string(),
