@@ -1,8 +1,8 @@
 import { getAuth } from "@clerk/express";
+import { nanoid } from "nanoid";
 import linkModel from "../models/link.model.js";
 import UserModel from "../models/user.model.js";
 import { linkSchema } from "../zod/link.schema.js";
-import { nanoid } from "nanoid";
 
 export async function createShortLink(req, res) {
     const { isAuthenticated, userId } = getAuth(req)
@@ -60,7 +60,7 @@ export async function getUserLinks(req, res) {
         const user = await UserModel.findOne({ clerkId: userId });
         if (!user) return res.status(404).json({ message: "User not found on mongoDB", error: "User not found" });
 
-        const links = await linkModel.find({ userId: user._id });
+        const links = await linkModel.find({ user: user._id });
         return res.status(200).json({ message: "Links fetched successfully", links });
     } catch (error) {
         return res.status(500).json({ message: "Got an error while fetching the user's links", error });
@@ -78,7 +78,7 @@ export async function updateShortLink(req, res) {
     const user = await UserModel.findOne({ clerkId: userId });
     if (!user) return res.status(404).json({ message: "User not found", error: "User not found" });
 
-    const link = await linkModel.findOne({ shortCode, userId: user._id });
+    const link = await linkModel.findOne({ shortCode, user: user._id });
     if (!link) return res.status(404).json({ message: "Link not found", error: "Link not found" });
 
     const { success, error } = linkSchema.safeParse({ originalUrl: url, isDynamic, isPrivate });
@@ -106,7 +106,7 @@ export async function deleteShortLink(req, res) {
     const user = await UserModel.findOne({ clerkId: userId });
     if (!user) return res.status(404).json({ message: "User not found", error: "User not found" });
 
-    const link = await linkModel.findOneAndDelete({ shortCode, userId: user._id });
+    const link = await linkModel.findOneAndDelete({ shortCode, user: user._id });
     if (!link) return res.status(404).json({ message: "Link not found", error: "Link not found" });
 
     return res.status(200).json({ message: "Link deleted successfully", link });
@@ -122,21 +122,8 @@ export async function getSingleLink(req, res) {
     const user = await UserModel.findOne({ clerkId: userId });
     if (!user) return res.status(404).json({ message: "User not found", error: "User not found" });
 
-    const link = await linkModel.findOne({ shortCode, userId: user._id }).select("-userId -__v -shortCode");
+    const link = await linkModel.findOne({ shortCode, user: user._id }).select("-userId -__v -shortCode");
     if (!link) return res.status(404).json({ message: "Link not found", error: "Link not found" });
 
     return res.status(200).json({ message: "Link stats fetched successfully", link })
-}
-
-export async function getLinkStats(req, res) {
-    const { isAuthenticated, userId } = getAuth(req)
-    if (!isAuthenticated) return res.status(401).json({ message: "User is not authenticated", error: "Unauthorized" });
-
-    const user = await UserModel.findOne({ clerkId: userId });
-    if (!user) return res.status(404).json({ message: "User not found", error: "User not found" });
-
-    const links = await linkModel.find({ userId: user._id }).select("-userId -__v -shortCode");
-    if (!links) return res.status(404).json({ message: "Link not found", error: "Link not found" });
-
-    return res.status(200).json({ message: "Link stats fetched successfully", links })
 }

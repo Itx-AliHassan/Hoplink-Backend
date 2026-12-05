@@ -2,6 +2,7 @@ import express from "express";
 import linkRoutes from "./routes/link.route.js";
 import cors from "cors";
 import { clerkMiddleware } from "@clerk/express";
+import userRouter from "./routes/user.route.js";
 
 const app = express()
 
@@ -14,6 +15,8 @@ app.use(clerkMiddleware())
 app.use(express.json())
 
 app.use("/api/link", linkRoutes);
+app.use("/api/user", userRouter);
+
 app.get("/", (req, res) => {
     return res.status(200).json({ message: "Welcome to HopLink API 😎" })
 })
