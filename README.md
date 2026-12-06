@@ -38,7 +38,7 @@ HopLink is a Node.js and Express API for creating and managing short URLs. It us
 ### Installation
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Itx-AliHassan/Hoplink-Backend/
 cd HopLink/Backend
 npm install
 ```
