@@ -1,6 +1,6 @@
 import { clerkClient, getAuth } from "@clerk/express";
-import UserModel from "../models/user.model";
-import { userSchema } from "../zod/link.schema";
+import UserModel from "../models/user.model.js";
+import { userSchema } from "../zod/link.schema.js";
 
 export async function registerUser(req, res) {
     const { isAuthenticated, userId } = getAuth(req)
@@ -9,7 +9,6 @@ export async function registerUser(req, res) {
 
     try {
         const clerkUser = await clerkClient.users.getUser(userId)
-        // const clerkUser = await clerkClient.users.getUser("user_3N31gdSvyaDgvRkWdpaNponpTXY")
 
         const user = await UserModel.create({
             clerkId: clerkUser.id,
