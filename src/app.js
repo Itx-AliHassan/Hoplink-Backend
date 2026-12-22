@@ -6,11 +6,10 @@ import userRouter from "./routes/user.route.js";
 
 const app = express()
 
-if (process.env.NODE_ENV !== "DEV") {
-    app.use(cors({
-        origin: ["https://hoplink.netlify.app", "https://hop-link-xi.vercel.app/", "http://localhost:5173/"]
-    }))
-}
+app.use(cors({
+    origin: ["https://hoplink.netlify.app", "https://hop-link-xi.vercel.app/", "http://localhost:5173/"]
+}))
+
 app.use(clerkMiddleware())
 app.use(express.json())
 
