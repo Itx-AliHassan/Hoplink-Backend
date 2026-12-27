@@ -17,7 +17,7 @@ export async function createShortLink(req, res) {
 
     try {
         const shortCode = nanoid(7);
-        const shortLink = `${process.env.BASE_URL}/r/${shortCode}`;
+        const shortLink = `${process.env.BASE_URL}r/${shortCode}`;
         const linkData = { originalUrl: url, shortCode, userId: user._id, isDynamic, isPrivate, shortLink };
 
         const { success, error } = linkSchema.safeParse(linkData);
