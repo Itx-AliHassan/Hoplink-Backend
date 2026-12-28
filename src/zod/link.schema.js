@@ -4,7 +4,7 @@ export const linkSchema = z.object({
     originalUrl: z.url({
         protocols: ["http", "https"],
         message: "Invalid URL format. Please provide a valid URL starting with http:// or https://",
-        pattern: /^https?:\/\/.+/,
+        // pattern: /^https?:\/\/.+/,
     }),
     isDynamic: z.boolean(),
     isPrivate: z.boolean(),

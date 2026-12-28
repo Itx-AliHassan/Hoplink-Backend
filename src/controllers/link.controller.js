@@ -12,6 +12,7 @@ export async function createShortLink(req, res) {
     if (!user) return res.status(404).json({ message: "User not found on mongoDB", error: "User not found" });
 
     const { url, isDynamic, isPrivate } = req.body;
+    console.log('url', url)
 
     if (!url) return res.status(400).json({ error: "Url is required" })
 
@@ -21,15 +22,13 @@ export async function createShortLink(req, res) {
         const linkData = { originalUrl: url, shortCode, userId: user._id, isDynamic, isPrivate, shortLink };
 
         const { success, error } = linkSchema.safeParse(linkData);
-        if (!success) {
-            const errors = error.errors.map(err => err.message);
-            return res.status(400).json({ message: "zod Validation failed", errors });
-        }
+        if (!success) return res.status(400).json({ message: "zod Validation failed", error: error.message });
 
         const link = await linkModel.create(linkData);
 
         return res.status(201).json({ message: "Short link created successfully", link });
     } catch (error) {
+        console.log('error.message', error.message)
         return res.status(500).json({ error: "Got an error while creating the short link", error: error.message });
     }
 }
@@ -60,7 +59,7 @@ export async function getUserLinks(req, res) {
         const user = await UserModel.findOne({ clerkId: userId });
         if (!user) return res.status(404).json({ message: "User not found on mongoDB", error: "User not found" });
 
-        const links = await linkModel.find({ user: user._id });
+        const links = await linkModel.find({ userId: user._id });
         return res.status(200).json({ message: "Links fetched successfully", links });
     } catch (error) {
         return res.status(500).json({ message: "Got an error while fetching the user's links", error });
