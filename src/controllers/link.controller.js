@@ -46,7 +46,7 @@ export async function redirectUser(req, res) {
         link.clicks += 1;
         await link.save();
 
-        return res.redirect(link.originalUrl);
+        return res.status(200).json({ message: "Got the redirect Link", url: link.originalUrl })
     } catch (error) {
         return res.status(500).json({ message: "Got an error while redirecting the user", error: error.message });
     }
